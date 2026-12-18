@@ -1,0 +1,32 @@
+Test project C:/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/build
+CMake Error at C:/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/build/tests/pageforge_tests_50d6dfb6_include.cmake:2 (discover_tests):
+  discover_tests failed to run command: "C:/Program
+  Files/CMake/bin/cmake.exe" "-D" "TEST_EXECUTABLE=C:/Users/abdul/OneDrive -
+  Higher Education
+  Commission/Desktop/adb_project/build/tests/pageforge_tests.exe" "-D"
+  "TEST_EXECUTOR=" "-D" "TEST_FILTER=" "-D" "TEST_DISCOVERY_EXTRA_ARGS=" "-D"
+  "NO_PRETTY_TYPES=FALSE" "-D" "NO_PRETTY_VALUES=FALSE" "-P" "C:/Program
+  Files/CMake/share/cmake-4.4/Modules/GoogleTest/DiscoverTests.cmake"
+
+  CMake Error at C:/Program
+  Files/CMake/share/cmake-4.4/Modules/GoogleTest/DiscoverTests.cmake:29:EVAL:1
+  (execute_process):
+
+    execute_process Abnormal exit: unknown error
+
+  Call Stack (most recent call first):
+
+    C:/Program Files/CMake/share/cmake-4.4/Modules/GoogleTest/DiscoverTests.cmake:29 (cmake_language)
+
+
+
+
+
+Call Stack (most recent call first):
+  C:/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/build/tests/CTestTestfile.cmake:7 (include)
+  CTestTestfile.cmake:103 (subdirs)
+
+
+Errors while running CTest
+Output from these tests are in: C:/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/build/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
