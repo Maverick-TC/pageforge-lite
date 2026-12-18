@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" width="680" height="200" font-family="Segoe UI, Arial, sans-serif" role="img">
+<rect x="34.0" y="6" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="47.0" y="15" font-size="9.5" fill="#191919">LRU</text>
+<rect x="80.0" y="6" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="93.0" y="15" font-size="9.5" fill="#191919">Clock</text>
+<rect x="140.0" y="6" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="153.0" y="15" font-size="9.5" fill="#191919">LRU-2</text>
+<rect x="200.0" y="6" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="213.0" y="15" font-size="9.5" fill="#191919">ARC</text>
+<line x1="34" x2="674" y1="166.0" y2="166.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="169.0" font-size="8.5" text-anchor="end" fill="#666666">0</text>
+<line x1="34" x2="674" y1="132.0" y2="132.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="135.0" font-size="8.5" text-anchor="end" fill="#666666">1</text>
+<line x1="34" x2="674" y1="98.0" y2="98.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="101.0" font-size="8.5" text-anchor="end" fill="#666666">2</text>
+<line x1="34" x2="674" y1="64.0" y2="64.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="67.0" font-size="8.5" text-anchor="end" fill="#666666">3</text>
+<line x1="34" x2="674" y1="30.0" y2="30.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="33.0" font-size="8.5" text-anchor="end" fill="#666666">4</text>
+<text transform="translate(9,98.0) rotate(-90)" font-size="8.5" text-anchor="middle" fill="#666666">buffer misses per G</text>
+<path d="M56.33,166.00 V147.02 Q56.33,143.02 60.33,143.02 H66.33 Q70.33,143.02 70.33,147.02 V166.00 Z" fill="#257de0"/>
+<text transform="translate(66.3,140.0) rotate(-90)" font-size="7.5" fill="#191919">0.68</text>
+<path d="M72.33,166.00 V146.48 Q72.33,142.48 76.33,142.48 H82.33 Q86.33,142.48 86.33,146.48 V166.00 Z" fill="#f47230"/>
+<text transform="translate(82.3,139.5) rotate(-90)" font-size="7.5" fill="#191919">0.69</text>
+<path d="M88.33,166.00 V146.46 Q88.33,142.46 92.33,142.46 H98.33 Q102.33,142.46 102.33,146.46 V166.00 Z" fill="#00b894"/>
+<text transform="translate(98.3,139.5) rotate(-90)" font-size="7.5" fill="#191919">0.69</text>
+<path d="M104.33,166.00 V149.54 Q104.33,145.54 108.33,145.54 H114.33 Q118.33,145.54 118.33,149.54 V166.00 Z" fill="#f2a600"/>
+<text transform="translate(114.3,142.5) rotate(-90)" font-size="7.5" fill="#191919">0.60</text>
+<text x="87.3" y="178.0" font-size="9" text-anchor="middle" fill="#191919">hash 32</text>
+<text x="87.3" y="189.0" font-size="8.5" text-anchor="middle" fill="#666666">idx_point</text>
+<path d="M163.00,166.00 V64.65 Q163.00,60.65 167.00,60.65 H173.00 Q177.00,60.65 177.00,64.65 V166.00 Z" fill="#257de0"/>
+<text transform="translate(173.0,57.7) rotate(-90)" font-size="7.5" fill="#191919">3.10</text>
+<path d="M179.00,166.00 V60.49 Q179.00,56.49 183.00,56.49 H189.00 Q193.00,56.49 193.00,60.49 V166.00 Z" fill="#f47230"/>
+<text transform="translate(189.0,53.5) rotate(-90)" font-size="7.5" fill="#191919">3.22</text>
+<path d="M195.00,166.00 V48.15 Q195.00,44.15 199.00,44.15 H205.00 Q209.00,44.15 209.00,48.15 V166.00 Z" fill="#00b894"/>
+<text transform="translate(205.0,41.2) rotate(-90)" font-size="7.5" fill="#191919">3.58</text>
+<path d="M211.00,166.00 V84.97 Q211.00,80.97 215.00,80.97 H221.00 Q225.00,80.97 225.00,84.97 V166.00 Z" fill="#f2a600"/>
+<text transform="translate(221.0,78.0) rotate(-90)" font-size="7.5" fill="#191919">2.50</text>
+<text x="194.0" y="178.0" font-size="9" text-anchor="middle" fill="#191919">B+tree 32</text>
+<text x="194.0" y="189.0" font-size="8.5" text-anchor="middle" fill="#666666">idx_point</text>
+<path d="M269.67,166.00 V62.85 Q269.67,58.85 273.67,58.85 H279.67 Q283.67,58.85 283.67,62.85 V166.00 Z" fill="#257de0"/>
+<text transform="translate(279.7,55.8) rotate(-90)" font-size="7.5" fill="#191919">3.15</text>
+<path d="M285.67,166.00 V59.23 Q285.67,55.23 289.67,55.23 H295.67 Q299.67,55.23 299.67,59.23 V166.00 Z" fill="#f47230"/>
+<text transform="translate(295.7,52.2) rotate(-90)" font-size="7.5" fill="#191919">3.26</text>
+<path d="M301.67,166.00 V48.93 Q301.67,44.93 305.67,44.93 H311.67 Q315.67,44.93 315.67,48.93 V166.00 Z" fill="#00b894"/>
+<text transform="translate(311.7,41.9) rotate(-90)" font-size="7.5" fill="#191919">3.56</text>
+<path d="M317.67,166.00 V85.63 Q317.67,81.63 321.67,81.63 H327.67 Q331.67,81.63 331.67,85.63 V166.00 Z" fill="#f2a600"/>
+<text transform="translate(327.7,78.6) rotate(-90)" font-size="7.5" fill="#191919">2.48</text>
+<text x="300.7" y="178.0" font-size="9" text-anchor="middle" fill="#191919">B+tree 32</text>
+<text x="300.7" y="189.0" font-size="8.5" text-anchor="middle" fill="#666666">idx_range</text>
+<path d="M376.33,166.00 V154.88 Q376.33,150.88 380.33,150.88 H386.33 Q390.33,150.88 390.33,154.88 V166.00 Z" fill="#257de0"/>
+<text transform="translate(386.3,147.9) rotate(-90)" font-size="7.5" fill="#191919">0.44</text>
+<path d="M392.33,166.00 V154.59 Q392.33,150.59 396.33,150.59 H402.33 Q406.33,150.59 406.33,154.59 V166.00 Z" fill="#f47230"/>
+<text transform="translate(402.3,147.6) rotate(-90)" font-size="7.5" fill="#191919">0.45</text>
+<path d="M408.33,166.00 V149.65 Q408.33,145.65 412.33,145.65 H418.33 Q422.33,145.65 422.33,149.65 V166.00 Z" fill="#00b894"/>
+<text transform="translate(418.3,142.7) rotate(-90)" font-size="7.5" fill="#191919">0.60</text>
+<path d="M424.33,166.00 V156.03 Q424.33,152.03 428.33,152.03 H434.33 Q438.33,152.03 438.33,156.03 V166.00 Z" fill="#f2a600"/>
+<text transform="translate(434.3,149.0) rotate(-90)" font-size="7.5" fill="#191919">0.41</text>
+<text x="407.3" y="178.0" font-size="9" text-anchor="middle" fill="#191919">hash 128</text>
+<text x="407.3" y="189.0" font-size="8.5" text-anchor="middle" fill="#666666">idx_point</text>
+<path d="M483.00,166.00 V119.65 Q483.00,115.65 487.00,115.65 H493.00 Q497.00,115.65 497.00,119.65 V166.00 Z" fill="#257de0"/>
+<text transform="translate(493.0,112.7) rotate(-90)" font-size="7.5" fill="#191919">1.48</text>
+<path d="M499.00,166.00 V117.42 Q499.00,113.42 503.00,113.42 H509.00 Q513.00,113.42 513.00,117.42 V166.00 Z" fill="#f47230"/>
+<text transform="translate(509.0,110.4) rotate(-90)" font-size="7.5" fill="#191919">1.55</text>
+<path d="M515.00,166.00 V69.47 Q515.00,65.47 519.00,65.47 H525.00 Q529.00,65.47 529.00,69.47 V166.00 Z" fill="#00b894"/>
+<text transform="translate(525.0,62.5) rotate(-90)" font-size="7.5" fill="#191919">2.96</text>
+<path d="M531.00,166.00 V127.61 Q531.00,123.61 535.00,123.61 H541.00 Q545.00,123.61 545.00,127.61 V166.00 Z" fill="#f2a600"/>
+<text transform="translate(541.0,120.6) rotate(-90)" font-size="7.5" fill="#191919">1.25</text>
+<text x="514.0" y="178.0" font-size="9" text-anchor="middle" fill="#191919">B+tree 128</text>
+<text x="514.0" y="189.0" font-size="8.5" text-anchor="middle" fill="#666666">idx_point</text>
+<path d="M589.67,166.00 V113.22 Q589.67,109.22 593.67,109.22 H599.67 Q603.67,109.22 603.67,113.22 V166.00 Z" fill="#257de0"/>
+<text transform="translate(599.7,106.2) rotate(-90)" font-size="7.5" fill="#191919">1.67</text>
+<path d="M605.67,166.00 V109.85 Q605.67,105.85 609.67,105.85 H615.67 Q619.67,105.85 619.67,109.85 V166.00 Z" fill="#f47230"/>
+<text transform="translate(615.7,102.9) rotate(-90)" font-size="7.5" fill="#191919">1.77</text>
+<path d="M621.67,166.00 V70.24 Q621.67,66.24 625.67,66.24 H631.67 Q635.67,66.24 635.67,70.24 V166.00 Z" fill="#00b894"/>
+<text transform="translate(631.7,63.2) rotate(-90)" font-size="7.5" fill="#191919">2.93</text>
+<path d="M637.67,166.00 V127.79 Q637.67,123.79 641.67,123.79 H647.67 Q651.67,123.79 651.67,127.79 V166.00 Z" fill="#f2a600"/>
+<text transform="translate(647.7,120.8) rotate(-90)" font-size="7.5" fill="#191919">1.24</text>
+<text x="620.7" y="178.0" font-size="9" text-anchor="middle" fill="#191919">B+tree 128</text>
+<text x="620.7" y="189.0" font-size="8.5" text-anchor="middle" fill="#666666">idx_range</text>
+<line x1="34" x2="674" y1="166.0" y2="166.0" stroke="#666666" stroke-width="1"/>
+</svg>

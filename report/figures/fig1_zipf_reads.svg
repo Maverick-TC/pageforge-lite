@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 185" width="170" height="185" font-family="Segoe UI, Arial, sans-serif" role="img">
+<title>zipf_reads hit ratio</title>
+<line x1="34" x2="164" y1="151.0" y2="151.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="154.0" font-size="8.5" text-anchor="end" fill="#666666">0.0</text>
+<line x1="34" x2="164" y1="122.8" y2="122.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="125.8" font-size="8.5" text-anchor="end" fill="#666666">0.2</text>
+<line x1="34" x2="164" y1="94.6" y2="94.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="97.6" font-size="8.5" text-anchor="end" fill="#666666">0.4</text>
+<line x1="34" x2="164" y1="66.4" y2="66.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="69.4" font-size="8.5" text-anchor="end" fill="#666666">0.6</text>
+<line x1="34" x2="164" y1="38.2" y2="38.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="41.2" font-size="8.5" text-anchor="end" fill="#666666">0.8</text>
+<line x1="34" x2="164" y1="10.0" y2="10.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="13.0" font-size="8.5" text-anchor="end" fill="#666666">1.0</text>
+<text transform="translate(9,80.5) rotate(-90)" font-size="8.5" text-anchor="middle" fill="#666666">hit ratio</text>
+<path d="M40.00,151.00 V88.73 Q40.00,84.73 44.00,84.73 H47.75 Q51.75,84.73 51.75,88.73 V151.00 Z" fill="#257de0"/>
+<text transform="translate(48.9,81.7) rotate(-90)" font-size="7.5" fill="#191919">0.470</text>
+<path d="M53.75,151.00 V91.58 Q53.75,87.58 57.75,87.58 H61.50 Q65.50,87.58 65.50,91.58 V151.00 Z" fill="#f47230"/>
+<text transform="translate(62.6,84.6) rotate(-90)" font-size="7.5" fill="#191919">0.450</text>
+<path d="M67.50,151.00 V74.38 Q67.50,70.38 71.50,70.38 H75.25 Q79.25,70.38 79.25,74.38 V151.00 Z" fill="#00b894"/>
+<text transform="translate(76.4,67.4) rotate(-90)" font-size="7.5" fill="#191919">0.572</text>
+<path d="M81.25,151.00 V76.86 Q81.25,72.86 85.25,72.86 H89.00 Q93.00,72.86 93.00,76.86 V151.00 Z" fill="#f2a600"/>
+<text transform="translate(90.1,69.9) rotate(-90)" font-size="7.5" fill="#191919">0.554</text>
+<text x="66.5" y="163.0" font-size="9" text-anchor="middle" fill="#191919">32 frames</text>
+<path d="M105.00,151.00 V53.03 Q105.00,49.03 109.00,49.03 H112.75 Q116.75,49.03 116.75,53.03 V151.00 Z" fill="#257de0"/>
+<text transform="translate(113.9,46.0) rotate(-90)" font-size="7.5" fill="#191919">0.723</text>
+<path d="M118.75,151.00 V54.47 Q118.75,50.47 122.75,50.47 H126.50 Q130.50,50.47 130.50,54.47 V151.00 Z" fill="#f47230"/>
+<text transform="translate(127.6,47.5) rotate(-90)" font-size="7.5" fill="#191919">0.713</text>
+<path d="M132.50,151.00 V47.76 Q132.50,43.76 136.50,43.76 H140.25 Q144.25,43.76 144.25,47.76 V151.00 Z" fill="#00b894"/>
+<text transform="translate(141.4,40.8) rotate(-90)" font-size="7.5" fill="#191919">0.761</text>
+<path d="M146.25,151.00 V50.52 Q146.25,46.52 150.25,46.52 H154.00 Q158.00,46.52 158.00,50.52 V151.00 Z" fill="#f2a600"/>
+<text transform="translate(155.1,43.5) rotate(-90)" font-size="7.5" fill="#191919">0.741</text>
+<text x="131.5" y="163.0" font-size="9" text-anchor="middle" fill="#191919">128 frames</text>
+<line x1="34" x2="164" y1="151.0" y2="151.0" stroke="#666666" stroke-width="1"/>
+</svg>
