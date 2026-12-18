@@ -18,7 +18,7 @@ paper themselves** and only then compare with `docs/ARC_tiny_worksheet.md`.
 | 7–9 | Hash tiny dump: point at the split `1 W, 3 W, 0 W` | `./build/index_sim traces/idx_tiny_hash.ops hash 3 lru --dump` |
 | 9–11 | B+tree tiny dump: point at `7 W, 3 W, 8 W, 9 W` (leaf, parent, new internal, new root) and the scan `9 R 3 R 2 R 4 R 5 R 6 R` | `./build/index_sim traces/idx_tiny_btree.ops btree 3 lru --dump` |
 | 11–12 | One large run | `./build/index_sim traces/idx_point.ops btree 128 arc` |
-| 12–14 | Report: Fig. 1b (scan pollution), Fig. 3 (misses per lookup), recommendations | `report/PageForge_Lite_Report.pdf` |
+| 12–14 | Report: Fig. 2 + Table IV (plain traces), Table V + Fig. 3 (hash vs B+tree), Table VII + Section VI-C (recommendations) | `report/PageForge_Lite_Report.pdf` |
 | 14–15 | Questions | |
 
 Diff the dumps live if asked:
@@ -113,6 +113,8 @@ Tiny example (1 frame): `1W 2R 1R` → miss (1 dirty), miss (evict dirty 1 → 1
 
 * tiny: LRU 4 hits, Clock 3, LRU-2 9, ARC 6.
 * scan_pollution: LRU = Clock = 0.3400 at both 32 and 128; LRU-2 = ARC = 0.3880 (970/1000 hot reads hit). Scan pages never hit for anyone (300 > 128).
+  Per round (`results/logs/scan_rounds.txt`): every scan evicts all 30 hot pages under LRU/Clock (30 misses each round, 150 total); under LRU-2/ARC all 30 survive every scan.
+* ARC's p on scan_pollution stays **0** the whole run (no ghost hits: the 300-page scan cycle is longer than the ghost lists). ARC's scan resistance there comes from T1/T2, not from adapting p. On the index workloads it does adapt: e.g. B+tree idx_point at 128 frames has 1,866 B1 and 489 B2 ghost hits, mean p 6.3 (`results/logs/arc_ghosts.txt`).
 * zipf_reads / mixed: LRU-2 best (0.5718 / 0.7606; 0.4140 / 0.5222), ARC second; LRU-2 fewest write-backs on mixed (162 / 88).
 * Index workloads: ARC best in all 6 cells; LRU-2 worst (B+tree 128: 0.5360 vs ARC 0.7758).
 * Hash: 2 touches/lookup, 711 pages; B+tree: height 6, 6 touches/lookup, 936 pages. Misses per lookup (ARC, 128): 0.41 vs 1.25.

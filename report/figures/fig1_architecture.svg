@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 236" width="336" height="236" font-family="Times New Roman, Times, serif" role="img"><title>Simulator architecture</title>
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker></defs>
+<rect x="6" y="4" width="150" height="30" rx="3" fill="#f2f2f2" stroke="#000" stroke-width="0.8"/>
+<text x="81.0" y="17.0" font-size="9.5" text-anchor="middle">Trace file (page R|W)</text>
+<text x="81.0" y="28.0" font-size="8.5" text-anchor="middle" fill="#333">TraceReader</text>
+<rect x="180" y="4" width="150" height="30" rx="3" fill="#f2f2f2" stroke="#000" stroke-width="0.8"/>
+<text x="255.0" y="17.0" font-size="9.5" text-anchor="middle">Operations file (I G D S)</text>
+<text x="255.0" y="28.0" font-size="8.5" text-anchor="middle" fill="#333">OpsReader</text>
+<rect x="180" y="52" width="150" height="30" rx="3" fill="#f2f2f2" stroke="#000" stroke-width="0.8"/>
+<text x="255.0" y="65.0" font-size="9.5" text-anchor="middle">ExtendibleHash | BPlusTree</text>
+<text x="255.0" y="76.0" font-size="8.5" text-anchor="middle" fill="#333">bucket, node = one page</text>
+<rect x="180" y="100" width="150" height="30" rx="3" fill="#f2f2f2" stroke="#000" stroke-width="0.8"/>
+<text x="255.0" y="113.0" font-size="9.5" text-anchor="middle">PoolAccessSink</text>
+<text x="255.0" y="124.0" font-size="8.5" text-anchor="middle" fill="#333">logs accesses for --dump</text>
+<rect x="6" y="150" width="324" height="32" rx="3" fill="#e6eefb" stroke="#000" stroke-width="0.8"/>
+<text x="168.0" y="164.0" font-size="9.5" text-anchor="middle">BufferPool: N frames, resident set, dirty bits</text>
+<text x="168.0" y="175.0" font-size="8.5" text-anchor="middle" fill="#333">BufferStats: hits, misses, evictions, write-backs</text>
+<rect x="6" y="202" width="150" height="30" rx="3" fill="#f2f2f2" stroke="#000" stroke-width="0.8"/>
+<text x="81.0" y="215.0" font-size="9.5" text-anchor="middle">ReplacementPolicy</text>
+<text x="81.0" y="226.0" font-size="8.5" text-anchor="middle" fill="#333">LRU | Clock | LRU-2 | ARC</text>
+<rect x="180" y="202" width="150" height="30" rx="3" fill="#f2f2f2" stroke="#000" stroke-width="0.8"/>
+<text x="255.0" y="215.0" font-size="9.5" text-anchor="middle">stdout: CSV line(s)</text>
+<text x="255.0" y="226.0" font-size="8.5" text-anchor="middle" fill="#333">sim: 1 line; index_sim: 2</text>
+<line x1="255" y1="34" x2="255" y2="51" stroke="#000" stroke-width="0.9" marker-end="url(#ah)"/>
+<line x1="255" y1="82" x2="255" y2="99" stroke="#000" stroke-width="0.9" marker-end="url(#ah)"/>
+<text x="260" y="94" font-size="8" font-style="italic" text-anchor="start">page touches</text>
+<line x1="255" y1="130" x2="255" y2="149" stroke="#000" stroke-width="0.9" marker-end="url(#ah)"/>
+<text x="260" y="143" font-size="8" font-style="italic" text-anchor="start">Access(page, R|W)</text>
+<line x1="81" y1="34" x2="81" y2="149" stroke="#000" stroke-width="0.9" marker-end="url(#ah)"/>
+<text x="86" y="95" font-size="8" font-style="italic" text-anchor="start">sim: one access per line</text>
+<line x1="81" y1="182" x2="81" y2="201" stroke="#000" stroke-width="0.9" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="88" y="195" font-size="8" font-style="italic" text-anchor="start">BeforeLoad, Evict, Remove, RecordAccess</text>
+<line x1="255" y1="182" x2="255" y2="201" stroke="#000" stroke-width="0.9" marker-end="url(#ah)"/>
+</svg>

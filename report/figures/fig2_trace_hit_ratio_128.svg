@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 158" width="336" height="158" font-family="Times New Roman, Times, serif" role="img"><title>Hit ratio by policy at 128 frames</title>
+<rect x="94.4" y="5" width="9" height="9" rx="1.5" fill="#257de0"/>
+<text x="107.4" y="13" font-size="9" fill="#000000">LRU</text>
+<rect x="136.0" y="5" width="9" height="9" rx="1.5" fill="#f47230"/>
+<text x="149.0" y="13" font-size="9" fill="#000000">Clock</text>
+<rect x="188.0" y="5" width="9" height="9" rx="1.5" fill="#00b894"/>
+<text x="201.0" y="13" font-size="9" fill="#000000">LRU-2</text>
+<rect x="240.0" y="5" width="9" height="9" rx="1.5" fill="#f2a600"/>
+<text x="253.0" y="13" font-size="9" fill="#000000">ARC</text>
+<line x1="34" x2="330" y1="138.0" y2="138.0" stroke="#dddddd" stroke-width="0.8"/>
+<text x="30" y="141.0" font-size="8.5" text-anchor="end" fill="#555555">0</text>
+<line x1="34" x2="330" y1="114.8" y2="114.8" stroke="#dddddd" stroke-width="0.8"/>
+<text x="30" y="117.8" font-size="8.5" text-anchor="end" fill="#555555">0.2</text>
+<line x1="34" x2="330" y1="91.6" y2="91.6" stroke="#dddddd" stroke-width="0.8"/>
+<text x="30" y="94.6" font-size="8.5" text-anchor="end" fill="#555555">0.4</text>
+<line x1="34" x2="330" y1="68.4" y2="68.4" stroke="#dddddd" stroke-width="0.8"/>
+<text x="30" y="71.4" font-size="8.5" text-anchor="end" fill="#555555">0.6</text>
+<line x1="34" x2="330" y1="45.2" y2="45.2" stroke="#dddddd" stroke-width="0.8"/>
+<text x="30" y="48.2" font-size="8.5" text-anchor="end" fill="#555555">0.8</text>
+<line x1="34" x2="330" y1="22.0" y2="22.0" stroke="#dddddd" stroke-width="0.8"/>
+<text x="30" y="25.0" font-size="8.5" text-anchor="end" fill="#555555">1</text>
+<text transform="translate(10,80.0) rotate(-90)" font-size="9" text-anchor="middle" fill="#000000">Hit ratio</text>
+<path d="M47.81,138.00 V57.11 Q47.81,54.11 50.81,54.11 H61.07 Q64.07,54.11 64.07,57.11 V138.00 Z" fill="#257de0"/>
+<path d="M66.07,138.00 V58.29 Q66.07,55.29 69.07,55.29 H79.33 Q82.33,55.29 82.33,58.29 V138.00 Z" fill="#f47230"/>
+<path d="M84.33,138.00 V52.77 Q84.33,49.77 87.33,49.77 H97.59 Q100.59,49.77 100.59,52.77 V138.00 Z" fill="#00b894"/>
+<path d="M102.59,138.00 V55.04 Q102.59,52.04 105.59,52.04 H115.85 Q118.85,52.04 118.85,55.04 V138.00 Z" fill="#f2a600"/>
+<text x="83.3" y="151.0" font-size="9" text-anchor="middle" fill="#000000">zipf_reads</text>
+<path d="M146.48,138.00 V101.56 Q146.48,98.56 149.48,98.56 H159.74 Q162.74,98.56 162.74,101.56 V138.00 Z" fill="#257de0"/>
+<path d="M164.74,138.00 V101.56 Q164.74,98.56 167.74,98.56 H178.00 Q181.00,98.56 181.00,101.56 V138.00 Z" fill="#f47230"/>
+<path d="M183.00,138.00 V95.99 Q183.00,92.99 186.00,92.99 H196.26 Q199.26,92.99 199.26,95.99 V138.00 Z" fill="#00b894"/>
+<path d="M201.26,138.00 V95.99 Q201.26,92.99 204.26,92.99 H214.52 Q217.52,92.99 217.52,95.99 V138.00 Z" fill="#f2a600"/>
+<text x="182.0" y="151.0" font-size="9" text-anchor="middle" fill="#000000">scan_pollution</text>
+<path d="M245.15,138.00 V88.80 Q245.15,85.80 248.15,85.80 H258.41 Q261.41,85.80 261.41,88.80 V138.00 Z" fill="#257de0"/>
+<path d="M263.41,138.00 V90.51 Q263.41,87.51 266.41,87.51 H276.67 Q279.67,87.51 279.67,90.51 V138.00 Z" fill="#f47230"/>
+<path d="M281.67,138.00 V80.42 Q281.67,77.42 284.67,77.42 H294.93 Q297.93,77.42 297.93,80.42 V138.00 Z" fill="#00b894"/>
+<path d="M299.93,138.00 V82.54 Q299.93,79.54 302.93,79.54 H313.19 Q316.19,79.54 316.19,82.54 V138.00 Z" fill="#f2a600"/>
+<text x="280.7" y="151.0" font-size="9" text-anchor="middle" fill="#000000">mixed</text>
+<line x1="34" x2="330" y1="138.0" y2="138.0" stroke="#555555" stroke-width="1"/>
+</svg>

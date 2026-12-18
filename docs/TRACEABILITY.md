@@ -29,6 +29,6 @@ values for the large files are not available to us; our checks cannot prove them
 | 21 | C++17, STL, GoogleTest only | `CMakeLists.txt` (`CXX_STANDARD 17`, extensions off) | builds with GCC 15 (Linux) and MinGW GCC 16 (Windows) |
 | 22 | One CMake command builds; clean under ASan | `CMakeLists.txt` option `PAGEFORGE_ENABLE_ASAN` | `results/logs/asan_build_and_test.log` (107/107), `results/logs/asan_experiments_validation.txt` |
 | 23 | 48 scripted runs | `scripts/run_experiments.py` | `results/experiments.csv` (48 unique validated rows), `results/validation.txt` |
-| 24 | Report 4–5 pages: table of 48 runs, ≥3 graphs, paragraph per policy, index comparison, recommendation per client with costs, one limitation | `scripts/make_report.py` | `report/PageForge_Lite_Report.pdf` (4 pages, 6 graphs, Tables 1–4, Sections 3–6) |
+| 24 | Report 4–5 pages: table of 48 runs, ≥3 graphs, paragraph per policy, index comparison, recommendation per client with costs, one limitation | `scripts/make_report.py` | `report/PageForge_Lite_Report.pdf` (IEEE template layout: 5 pages + 1-page appendix; Fig. 1 architecture, Figs. 2–4 data graphs; Tables I–VII; all 48 runs in Appendix Table VIII; policies Section VI-A, index comparison V-C/VI-B, recommendations VI-C, limitations VII) |
 | 25 | Git commit after each step | Git history | `git log` (core+LRU, policies, hash, B+tree, tests, experiments, report, docs) |
 | 26 | Individual viva | `docs/VIVA_GUIDE.md` | — |
