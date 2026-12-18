@@ -1,0 +1,108 @@
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/tiny.trace' 3 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/tiny.trace' 3 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/tiny.trace' 3 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/tiny.trace' 3 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_hash.ops' hash 3 lru --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_hash.ops' hash 3 clock --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_hash.ops' hash 3 lru2 --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_hash.ops' hash 3 arc --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_btree.ops' btree 3 lru --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_btree.ops' btree 3 clock --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_btree.ops' btree 3 lru2 --dump  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_tiny_btree.ops' btree 3 arc --dump  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 lru --op-stats=results/raw/idx_point_hash_32_lru.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 clock --op-stats=results/raw/idx_point_hash_32_clock.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 lru2 --op-stats=results/raw/idx_point_hash_32_lru2.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 arc --op-stats=results/raw/idx_point_hash_32_arc.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 lru --op-stats=results/raw/idx_point_hash_128_lru.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 clock --op-stats=results/raw/idx_point_hash_128_clock.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 lru2 --op-stats=results/raw/idx_point_hash_128_lru2.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 arc --op-stats=results/raw/idx_point_hash_128_arc.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 lru --op-stats=results/raw/idx_point_btree_32_lru.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 clock --op-stats=results/raw/idx_point_btree_32_clock.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 lru2 --op-stats=results/raw/idx_point_btree_32_lru2.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 arc --op-stats=results/raw/idx_point_btree_32_arc.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 lru --op-stats=results/raw/idx_point_btree_128_lru.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 clock --op-stats=results/raw/idx_point_btree_128_clock.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 lru2 --op-stats=results/raw/idx_point_btree_128_lru2.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 arc --op-stats=results/raw/idx_point_btree_128_arc.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 lru --op-stats=results/raw/idx_range_btree_32_lru.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 clock --op-stats=results/raw/idx_range_btree_32_clock.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 lru2 --op-stats=results/raw/idx_range_btree_32_lru2.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 arc --op-stats=results/raw/idx_range_btree_32_arc.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 lru --op-stats=results/raw/idx_range_btree_128_lru.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 clock --op-stats=results/raw/idx_range_btree_128_clock.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 lru2 --op-stats=results/raw/idx_range_btree_128_lru2.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 arc --op-stats=results/raw/idx_range_btree_128_arc.opstats.csv  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 32 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/zipf_reads.trace' 128 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 32 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/scan_pollution.trace' 128 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 32 arc  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 lru  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 clock  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 lru2  -> exit 0
+/home/abdul/pf/build-release/sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/mixed.trace' 128 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 lru  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 clock  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 lru2  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 32 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 lru  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 clock  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 lru2  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' hash 128 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 lru  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 clock  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 lru2  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 32 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 lru  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 clock  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 lru2  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_point.ops' btree 128 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 lru  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 clock  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 lru2  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 32 arc  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 lru  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 clock  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 lru2  -> exit 0
+/home/abdul/pf/build-release/index_sim '/mnt/c/Users/abdul/OneDrive - Higher Education Commission/Desktop/adb_project/traces/idx_range.ops' btree 128 arc  -> exit 0

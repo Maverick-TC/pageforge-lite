@@ -1,0 +1,5 @@
+op,count,page_touches,hits,misses
+insert,2000,12659,9428,3231
+get,2000,12000,9517,2483
+delete,0,0,0,0
+scan,20,1546,161,1385

@@ -1,0 +1,10 @@
+binaries: /home/abdul/pf/build-asan/sim, /home/abdul/pf/build-asan/index_sim
+PASS  Gate A: all four tiny.trace rows equal Table 5 exactly
+PASS  Gate B: both tiny --dump streams equal expected/ line by line for all 4 policies; structure lines hash,3,4,2,2,1,30 and btree,3,9,5,1,1,8,56
+PASS  all 48 runs exited 0 with empty stderr and strict CSV stdout
+PASS  hit_ratio equals round(hits/(hits+misses), 4) in every row
+PASS  hits+misses equals trace length (sim) / index accesses (index_sim)
+PASS  evictions == misses - frames and writebacks <= evictions in every row
+PASS  per-op page touches from --op-stats sum to the reported accesses
+PASS  index structure line and per-op touches identical for all 8 policy/frame runs
+PASS  exactly 48 rows, all (workload, index, frames, policy) cells unique

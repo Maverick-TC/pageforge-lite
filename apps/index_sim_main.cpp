@@ -10,7 +10,8 @@
 //   <policy>,<frames>,<hits>,<misses>,<evictions>,<writebacks>,<hit_ratio>
 //
 // Optional, off by default and never printed to stdout:
-//   --op-stats=<file>  writes per-operation-type page-touch counts as CSV
+//   --op-stats=<file>  writes, per operation type, the number of operations,
+//                      page touches, buffer hits and buffer misses as CSV
 //                      (used by the experiment scripts for accesses per lookup).
 // Errors go to stderr with a non-zero exit code and nothing on stdout.
 #include <cstdio>
@@ -44,6 +45,8 @@ int Usage() {
 struct OpStats {
   std::uint64_t count[4] = {0, 0, 0, 0};
   std::uint64_t touches[4] = {0, 0, 0, 0};
+  std::uint64_t hits[4] = {0, 0, 0, 0};
+  std::uint64_t misses[4] = {0, 0, 0, 0};
 };
 
 const char* OpName(int i) {
@@ -107,10 +110,13 @@ int main(int argc, char** argv) {
     auto run = [&](auto& index, auto&& apply) {
       for (const IndexOp& op : ops) {
         const std::uint64_t before = sink.Touches();
+        const BufferStats pool_before = pool.Stats();
         apply(index, op);
         const int t = static_cast<int>(op.type);
         ++stats.count[t];
         stats.touches[t] += sink.Touches() - before;
+        stats.hits[t] += pool.Stats().hits - pool_before.hits;
+        stats.misses[t] += pool.Stats().misses - pool_before.misses;
       }
     };
 
@@ -167,8 +173,11 @@ int main(int argc, char** argv) {
     if (!op_stats_path.empty()) {
       std::ofstream f(op_stats_path, std::ios::binary);
       if (!f) throw InputError("cannot write op-stats file '" + op_stats_path + "'");
-      f << "op,count,page_touches\n";
-      for (int i = 0; i < 4; ++i) f << OpName(i) << ',' << stats.count[i] << ',' << stats.touches[i] << '\n';
+      f << "op,count,page_touches,hits,misses\n";
+      for (int i = 0; i < 4; ++i) {
+        f << OpName(i) << ',' << stats.count[i] << ',' << stats.touches[i] << ',' << stats.hits[i]
+          << ',' << stats.misses[i] << '\n';
+      }
     }
 
     UseBinaryStdout();

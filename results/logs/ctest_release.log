@@ -1,0 +1,224 @@
+Internal ctest changing into directory: /home/abdul/pf/build-release
+Test project /home/abdul/pf/build-release
+        Start   1: cli_tiny_lru
+  1/107 Test   #1: cli_tiny_lru ....................................................   Passed    0.02 sec
+        Start   2: cli_tiny_clock
+  2/107 Test   #2: cli_tiny_clock ..................................................   Passed    0.02 sec
+        Start   3: cli_tiny_lru2
+  3/107 Test   #3: cli_tiny_lru2 ...................................................   Passed    0.02 sec
+        Start   4: cli_tiny_arc
+  4/107 Test   #4: cli_tiny_arc ....................................................   Passed    0.02 sec
+        Start   5: cli_sim_bad_policy
+  5/107 Test   #5: cli_sim_bad_policy ..............................................   Passed    0.02 sec
+        Start   6: cli_sim_upper_policy
+  6/107 Test   #6: cli_sim_upper_policy ............................................   Passed    0.02 sec
+        Start   7: cli_sim_zero_frames
+  7/107 Test   #7: cli_sim_zero_frames .............................................   Passed    0.02 sec
+        Start   8: cli_sim_bad_frames
+  8/107 Test   #8: cli_sim_bad_frames ..............................................   Passed    0.02 sec
+        Start   9: cli_sim_missing_file
+  9/107 Test   #9: cli_sim_missing_file ............................................   Passed    0.02 sec
+        Start  10: cli_sim_malformed
+ 10/107 Test  #10: cli_sim_malformed ...............................................   Passed    0.02 sec
+        Start  11: cli_sim_arg_count
+ 11/107 Test  #11: cli_sim_arg_count ...............................................   Passed    0.02 sec
+        Start  12: cli_hash_dump_lru_1
+ 12/107 Test  #12: cli_hash_dump_lru_1 .............................................   Passed    0.02 sec
+        Start  13: cli_btree_dump_lru_1
+ 13/107 Test  #13: cli_btree_dump_lru_1 ............................................   Passed    0.02 sec
+        Start  14: cli_hash_dump_lru_3
+ 14/107 Test  #14: cli_hash_dump_lru_3 .............................................   Passed    0.03 sec
+        Start  15: cli_btree_dump_lru_3
+ 15/107 Test  #15: cli_btree_dump_lru_3 ............................................   Passed    0.03 sec
+        Start  16: cli_hash_dump_lru_64
+ 16/107 Test  #16: cli_hash_dump_lru_64 ............................................   Passed    0.02 sec
+        Start  17: cli_btree_dump_lru_64
+ 17/107 Test  #17: cli_btree_dump_lru_64 ...........................................   Passed    0.03 sec
+        Start  18: cli_hash_struct_lru
+ 18/107 Test  #18: cli_hash_struct_lru .............................................   Passed    0.02 sec
+        Start  19: cli_btree_struct_lru
+ 19/107 Test  #19: cli_btree_struct_lru ............................................   Passed    0.02 sec
+        Start  20: cli_hash_dump_clock_1
+ 20/107 Test  #20: cli_hash_dump_clock_1 ...........................................   Passed    0.03 sec
+        Start  21: cli_btree_dump_clock_1
+ 21/107 Test  #21: cli_btree_dump_clock_1 ..........................................   Passed    0.02 sec
+        Start  22: cli_hash_dump_clock_3
+ 22/107 Test  #22: cli_hash_dump_clock_3 ...........................................   Passed    0.02 sec
+        Start  23: cli_btree_dump_clock_3
+ 23/107 Test  #23: cli_btree_dump_clock_3 ..........................................   Passed    0.02 sec
+        Start  24: cli_hash_dump_clock_64
+ 24/107 Test  #24: cli_hash_dump_clock_64 ..........................................   Passed    0.03 sec
+        Start  25: cli_btree_dump_clock_64
+ 25/107 Test  #25: cli_btree_dump_clock_64 .........................................   Passed    0.02 sec
+        Start  26: cli_hash_struct_clock
+ 26/107 Test  #26: cli_hash_struct_clock ...........................................   Passed    0.02 sec
+        Start  27: cli_btree_struct_clock
+ 27/107 Test  #27: cli_btree_struct_clock ..........................................   Passed    0.02 sec
+        Start  28: cli_hash_dump_lru2_1
+ 28/107 Test  #28: cli_hash_dump_lru2_1 ............................................   Passed    0.03 sec
+        Start  29: cli_btree_dump_lru2_1
+ 29/107 Test  #29: cli_btree_dump_lru2_1 ...........................................   Passed    0.02 sec
+        Start  30: cli_hash_dump_lru2_3
+ 30/107 Test  #30: cli_hash_dump_lru2_3 ............................................   Passed    0.03 sec
+        Start  31: cli_btree_dump_lru2_3
+ 31/107 Test  #31: cli_btree_dump_lru2_3 ...........................................   Passed    0.03 sec
+        Start  32: cli_hash_dump_lru2_64
+ 32/107 Test  #32: cli_hash_dump_lru2_64 ...........................................   Passed    0.02 sec
+        Start  33: cli_btree_dump_lru2_64
+ 33/107 Test  #33: cli_btree_dump_lru2_64 ..........................................   Passed    0.02 sec
+        Start  34: cli_hash_struct_lru2
+ 34/107 Test  #34: cli_hash_struct_lru2 ............................................   Passed    0.02 sec
+        Start  35: cli_btree_struct_lru2
+ 35/107 Test  #35: cli_btree_struct_lru2 ...........................................   Passed    0.02 sec
+        Start  36: cli_hash_dump_arc_1
+ 36/107 Test  #36: cli_hash_dump_arc_1 .............................................   Passed    0.02 sec
+        Start  37: cli_btree_dump_arc_1
+ 37/107 Test  #37: cli_btree_dump_arc_1 ............................................   Passed    0.03 sec
+        Start  38: cli_hash_dump_arc_3
+ 38/107 Test  #38: cli_hash_dump_arc_3 .............................................   Passed    0.03 sec
+        Start  39: cli_btree_dump_arc_3
+ 39/107 Test  #39: cli_btree_dump_arc_3 ............................................   Passed    0.02 sec
+        Start  40: cli_hash_dump_arc_64
+ 40/107 Test  #40: cli_hash_dump_arc_64 ............................................   Passed    0.02 sec
+        Start  41: cli_btree_dump_arc_64
+ 41/107 Test  #41: cli_btree_dump_arc_64 ...........................................   Passed    0.02 sec
+        Start  42: cli_hash_struct_arc
+ 42/107 Test  #42: cli_hash_struct_arc .............................................   Passed    0.02 sec
+        Start  43: cli_btree_struct_arc
+ 43/107 Test  #43: cli_btree_struct_arc ............................................   Passed    0.02 sec
+        Start  44: cli_index_bad_kind
+ 44/107 Test  #44: cli_index_bad_kind ..............................................   Passed    0.02 sec
+        Start  45: cli_index_bad_policy
+ 45/107 Test  #45: cli_index_bad_policy ............................................   Passed    0.02 sec
+        Start  46: cli_index_bad_flag
+ 46/107 Test  #46: cli_index_bad_flag ..............................................   Passed    0.02 sec
+        Start  47: cli_index_hash_range
+ 47/107 Test  #47: cli_index_hash_range ............................................   Passed    0.02 sec
+        Start  48: cli_index_malformed
+ 48/107 Test  #48: cli_index_malformed .............................................   Passed    0.02 sec
+        Start  49: BufferPool.RejectsZeroFramesAndNullPolicy
+ 49/107 Test  #49: BufferPool.RejectsZeroFramesAndNullPolicy .......................   Passed    0.00 sec
+        Start  50: BufferPool.EmptyTraceGivesZeroRatio
+ 50/107 Test  #50: BufferPool.EmptyTraceGivesZeroRatio .............................   Passed    0.00 sec
+        Start  51: BufferPool.OneFrameBehavesTheSameForEveryPolicy
+ 51/107 Test  #51: BufferPool.OneFrameBehavesTheSameForEveryPolicy .................   Passed    0.00 sec
+        Start  52: BufferPool.RepeatedReadsHitAfterFirstLoad
+ 52/107 Test  #52: BufferPool.RepeatedReadsHitAfterFirstLoad .......................   Passed    0.00 sec
+        Start  53: BufferPool.DirtyOnHitAndOnLoad
+ 53/107 Test  #53: BufferPool.DirtyOnHitAndOnLoad ..................................   Passed    0.00 sec
+        Start  54: BufferPool.DirtyEvictionCountsOneWriteBackAndReloadIsClean
+ 54/107 Test  #54: BufferPool.DirtyEvictionCountsOneWriteBackAndReloadIsClean ......   Passed    0.00 sec
+        Start  55: BufferPool.NoFinalFlushOfDirtyResidents
+ 55/107 Test  #55: BufferPool.NoFinalFlushOfDirtyResidents .........................   Passed    0.00 sec
+        Start  56: BufferPool.AccountingIsCoherentOnRandomTraces
+ 56/107 Test  #56: BufferPool.AccountingIsCoherentOnRandomTraces ...................   Passed    0.01 sec
+        Start  57: BufferPool.RejectsNonResidentVictim
+ 57/107 Test  #57: BufferPool.RejectsNonResidentVictim .............................   Passed    0.00 sec
+        Start  58: Output.RatioHasExactlyFourDecimals
+ 58/107 Test  #58: Output.RatioHasExactlyFourDecimals ..............................   Passed    0.00 sec
+        Start  59: Lru.HitRefreshesRecency
+ 59/107 Test  #59: Lru.HitRefreshesRecency .........................................   Passed    0.00 sec
+        Start  60: Lru.EvictOnEmptyThrows
+ 60/107 Test  #60: Lru.EvictOnEmptyThrows ..........................................   Passed    0.00 sec
+        Start  61: Lru.PoolEvictsLeastRecent
+ 61/107 Test  #61: Lru.PoolEvictsLeastRecent .......................................   Passed    0.00 sec
+        Start  62: Clock.FillsFreeFramesInOrderAndHandStartsAtZero
+ 62/107 Test  #62: Clock.FillsFreeFramesInOrderAndHandStartsAtZero .................   Passed    0.00 sec
+        Start  63: Clock.DeterministicHandAndSecondChance
+ 63/107 Test  #63: Clock.DeterministicHandAndSecondChance ..........................   Passed    0.00 sec
+        Start  64: Lru2.ColdPagesGoFirstByEarliestFirstAccess
+ 64/107 Test  #64: Lru2.ColdPagesGoFirstByEarliestFirstAccess ......................   Passed    0.00 sec
+        Start  65: Lru2.ColdPageLosesEvenToOlderHotPage
+ 65/107 Test  #65: Lru2.ColdPageLosesEvenToOlderHotPage ............................   Passed    0.00 sec
+        Start  66: Lru2.AllHotEvictsOldestSecondMostRecentAccess
+ 66/107 Test  #66: Lru2.AllHotEvictsOldestSecondMostRecentAccess ...................   Passed    0.00 sec
+        Start  67: Lru2.HistoryIsForgottenOnEviction
+ 67/107 Test  #67: Lru2.HistoryIsForgottenOnEviction ...............................   Passed    0.00 sec
+        Start  68: PolicyOracle.LruClockLru2MatchNaiveVersionsOnRandomTraces
+ 68/107 Test  #68: PolicyOracle.LruClockLru2MatchNaiveVersionsOnRandomTraces .......   Passed    0.02 sec
+        Start  69: PolicyFactory.KnowsExactlyTheFourLowerCaseNames
+ 69/107 Test  #69: PolicyFactory.KnowsExactlyTheFourLowerCaseNames .................   Passed    0.00 sec
+        Start  70: Arc.TinyTraceWorksheetEveryStep
+ 70/107 Test  #70: Arc.TinyTraceWorksheetEveryStep .................................   Passed    0.00 sec
+        Start  71: Arc.ColdMissWithFullT1DropsLruWithoutGhost
+ 71/107 Test  #71: Arc.ColdMissWithFullT1DropsLruWithoutGhost ......................   Passed    0.00 sec
+        Start  72: Arc.PIsRealValuedOnGhostHits
+ 72/107 Test  #72: Arc.PIsRealValuedOnGhostHits ....................................   Passed    0.00 sec
+        Start  73: Arc.PIsClampedToZeroAndC
+ 73/107 Test  #73: Arc.PIsClampedToZeroAndC ........................................   Passed    0.00 sec
+        Start  74: Arc.GhostTrimIsNotAnEviction
+ 74/107 Test  #74: Arc.GhostTrimIsNotAnEviction ....................................   Passed    0.01 sec
+        Start  75: Arc.DirtyGhostReloadStartsClean
+ 75/107 Test  #75: Arc.DirtyGhostReloadStartsClean .................................   Passed    0.00 sec
+        Start  76: Hash.StartStateEmitsNoAccess
+ 76/107 Test  #76: Hash.StartStateEmitsNoAccess ....................................   Passed    0.00 sec
+        Start  77: Hash.GetInsertDeleteTouches
+ 77/107 Test  #77: Hash.GetInsertDeleteTouches .....................................   Passed    0.00 sec
+        Start  78: Hash.DuplicateInsertWritesBucketButKeepsSet
+ 78/107 Test  #78: Hash.DuplicateInsertWritesBucketButKeepsSet .....................   Passed    0.00 sec
+        Start  79: Hash.RepeatedSplitsWithDoublingMatchBrief
+ 79/107 Test  #79: Hash.RepeatedSplitsWithDoublingMatchBrief .......................   Passed    0.00 sec
+        Start  80: Hash.SplitWithoutDoublingWhenLocalDepthIsSmaller
+ 80/107 Test  #80: Hash.SplitWithoutDoublingWhenLocalDepthIsSmaller ................   Passed    0.00 sec
+        Start  81: Hash.TinyOpsFileMatchesExpectedDump
+ 81/107 Test  #81: Hash.TinyOpsFileMatchesExpectedDump .............................   Passed    0.01 sec
+        Start  82: Hash.NegativeKeysUseLowBits
+ 82/107 Test  #82: Hash.NegativeKeysUseLowBits .....................................   Passed    0.00 sec
+        Start  83: Hash.MatchesStdSetReferenceWithDuplicatesAndDeletes
+ 83/107 Test  #83: Hash.MatchesStdSetReferenceWithDuplicatesAndDeletes .............   Passed    0.00 sec
+        Start  84: BPlusTree.StartIsOneEmptyRootLeafWithNoAccess
+ 84/107 Test  #84: BPlusTree.StartIsOneEmptyRootLeafWithNoAccess ...................   Passed    0.00 sec
+        Start  85: BPlusTree.RootLeafOperationsTouchOnePage
+ 85/107 Test  #85: BPlusTree.RootLeafOperationsTouchOnePage ........................   Passed    0.00 sec
+        Start  86: BPlusTree.FirstLeafSplitCreatesRightLeafThenRoot
+ 86/107 Test  #86: BPlusTree.FirstLeafSplitCreatesRightLeafThenRoot ................   Passed    0.00 sec
+        Start  87: BPlusTree.LeafSplitWritesNewLeafThenParent
+ 87/107 Test  #87: BPlusTree.LeafSplitWritesNewLeafThenParent ......................   Passed    0.00 sec
+        Start  88: BPlusTree.InternalSplitAndNewRootPageOrder
+ 88/107 Test  #88: BPlusTree.InternalSplitAndNewRootPageOrder ......................   Passed    0.00 sec
+        Start  89: BPlusTree.TinyOpsFileMatchesExpectedDump
+ 89/107 Test  #89: BPlusTree.TinyOpsFileMatchesExpectedDump ........................   Passed    0.01 sec
+        Start  90: BPlusTree.RangeScanBoundsAreInclusiveAndReadNextLeafAtLeafEnd
+ 90/107 Test  #90: BPlusTree.RangeScanBoundsAreInclusiveAndReadNextLeafAtLeafEnd ...   Passed    0.00 sec
+        Start  91: BPlusTree.LazyDeleteLeavesEmptyLeafThatScansStillCross
+ 91/107 Test  #91: BPlusTree.LazyDeleteLeavesEmptyLeafThatScansStillCross ..........   Passed    0.00 sec
+        Start  92: BPlusTree.DescendingInsertsKeepOrderAndInvariants
+ 92/107 Test  #92: BPlusTree.DescendingInsertsKeepOrderAndInvariants ...............   Passed    0.00 sec
+        Start  93: BPlusTree.MatchesStdSetReferenceWithDuplicatesDeletesAndScans
+ 93/107 Test  #93: BPlusTree.MatchesStdSetReferenceWithDuplicatesDeletesAndScans ...   Passed    0.01 sec
+        Start  94: TraceReader.SkipsCommentsBlankLinesAndHandlesCrlfAndTabs
+ 94/107 Test  #94: TraceReader.SkipsCommentsBlankLinesAndHandlesCrlfAndTabs ........   Passed    0.00 sec
+        Start  95: TraceReader.RejectsMalformedLinesWithLineNumber
+ 95/107 Test  #95: TraceReader.RejectsMalformedLinesWithLineNumber .................   Passed    0.00 sec
+        Start  96: TraceReader.MissingFileThrows
+ 96/107 Test  #96: TraceReader.MissingFileThrows ...................................   Passed    0.00 sec
+        Start  97: OpsReader.ParsesAllOperationTypes
+ 97/107 Test  #97: OpsReader.ParsesAllOperationTypes ...............................   Passed    0.00 sec
+        Start  98: OpsReader.RejectsBadOperations
+ 98/107 Test  #98: OpsReader.RejectsBadOperations ..................................   Passed    0.00 sec
+        Start  99: NumberParsing.SignedLimits
+ 99/107 Test  #99: NumberParsing.SignedLimits ......................................   Passed    0.00 sec
+        Start 100: FrameParsing.AcceptsOnlyPositiveDecimalIntegers
+100/107 Test #100: FrameParsing.AcceptsOnlyPositiveDecimalIntegers .................   Passed    0.00 sec
+        Start 101: Integration.TinyTraceMatchesTable5
+101/107 Test #101: Integration.TinyTraceMatchesTable5 ..............................   Passed    0.00 sec
+        Start 102: Integration.OfficialTracesHaveDocumentedSizes
+102/107 Test #102: Integration.OfficialTracesHaveDocumentedSizes ...................   Passed    0.01 sec
+        Start 103: Integration.LargeTracesAreCoherentAndDeterministic
+103/107 Test #103: Integration.LargeTracesAreCoherentAndDeterministic ..............   Passed    0.03 sec
+        Start 104: Integration.ReadOnlyTracesNeverWriteBack
+104/107 Test #104: Integration.ReadOnlyTracesNeverWriteBack ........................   Passed    0.03 sec
+        Start 105: Integration.IndexStreamDoesNotDependOnPolicyOrFrames
+105/107 Test #105: Integration.IndexStreamDoesNotDependOnPolicyOrFrames ............   Passed    0.33 sec
+        Start 106: Integration.TinyIndexStructureLines
+106/107 Test #106: Integration.TinyIndexStructureLines .............................   Passed    0.01 sec
+        Start 107: Integration.BothIndexesFindTheSameKeysOnIdxPoint
+107/107 Test #107: Integration.BothIndexesFindTheSameKeysOnIdxPoint ................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 107
+
+Label Time Summary:
+cli     =   1.05 sec*proc (48 tests)
+unit    =   0.59 sec*proc (59 tests)
+
+Total Test time (real) =   1.86 sec
