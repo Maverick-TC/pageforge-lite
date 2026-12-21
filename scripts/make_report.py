@@ -216,7 +216,7 @@ def g(name, f):
 
 
 # --------------------------------------------------------------------------- charts
-def bar_chart(fname, groups, series, values, ylabel, width=336, height=158, ymax=1.0, ystep=0.2, title=""):
+def bar_chart(fname, groups, series, values, ylabel, width=336, height=132, ymax=1.0, ystep=0.2, title=""):
     """groups: x labels; series: [(name, colour)]; values[g][s] -> float."""
     ml, mr, mt, mb = 34, 6, 22, 20
     pw, ph = width - ml - mr, height - mt - mb
@@ -374,7 +374,7 @@ mixed_w = TS["mixed.trace"][2]
 WORKLOAD_ROWS = "\n".join([
     workload_row("tiny.trace", "hand check"),
     workload_row("zipf_reads.trace", "skewed point reads"),
-    workload_row("scan_pollution.trace", "hot set + repeated scan"),
+    workload_row("scan_pollution.trace", "hot set + scans"),
     workload_row("mixed.trace", "skew, %s W, scans" % n(mixed_w)),
     workload_row("idx_tiny_hash.ops", "hash check"),
     workload_row("idx_tiny_btree.ops", "B+tree check"),
@@ -458,7 +458,7 @@ doc = f"""<!DOCTYPE html>
 * {{ box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.15; color: #000; margin: 0; }}
-.title {{ font-size: 22pt; text-align: center; line-height: 1.15; margin: 0 0 10pt 0; font-weight: normal; }}
+.title {{ font-size: 17.3pt; text-align: center; line-height: 1.15; margin: 0 0 10pt 0; font-weight: normal; }}
 .authors {{ display: flex; justify-content: space-around; text-align: center; margin-bottom: 7pt; }}
 .au {{ width: 24%; }}
 .an {{ font-size: 11pt; font-style: italic; }}
@@ -516,11 +516,11 @@ pre {{ font-family: "Courier New", monospace; font-size: 7.3pt; line-height: 1.2
 .appendix {{ break-before: page; }}
 .appendix h2 {{ margin-top: 0; }}
 .app2 {{ column-count: 2; column-gap: 0.24in; }}
-table.allruns {{ font-size: 8pt; }}
-table.allruns td {{ padding: 1.6pt 5pt; white-space: nowrap; }}
+table.allruns {{ font-size: 7.5pt; }}
+table.allruns th, table.allruns td {{ padding: 1.6pt 2.5pt; white-space: nowrap; }}
 </style></head><body>
 
-<div class="title">PageForge Lite: A Trace-Driven Study of Buffer Replacement Policies and Index Structures<sup style="font-size:11pt">*</sup></div>
+<div class="title">PageForge Lite: A Trace-Driven Study of Buffer Replacement Policies and Index Structures<sup style="font-size:9pt">*</sup></div>
 <div class="authors">
 {authors_html()}
 </div>
@@ -539,43 +539,36 @@ interact. Every B+tree lookup passes through the root and the upper levels, so t
 while a scan or a stream of first-time accesses touches many pages exactly once and can push the hot pages out of a pool that only
 looks at recency.</p>
 <p><b>Problem.</b> We must choose a replacement policy and an index for three clients with conflicting needs: an edge device with very
-little memory, a fast-lookup application that wants the highest hit ratio on skewed point reads, and an analytics user whose long
-scans must not flush the hot pages out of the cache.</p>
-<p><b>Contributions.</b> This paper makes the following contributions:</p>
+little memory, a fast-lookup application that wants the highest hit ratio on skewed point reads, and an analytics user whose scans must not flush the hot pages.</p>
+<p><b>Contributions.</b> Our contributions are:</p>
 <ul>
 <li>A simulator that runs LRU, Clock, LRU-2 and ARC behind one policy interface.</li>
-<li>An extendible hash index and a B+tree whose buckets and nodes are pages, so every operation produces a page-access stream for the
-buffer pool.</li>
-<li>A study of 48 runs on four workloads and two indexes at 32 and 128 frames.</li>
+<li>An extendible hash and a B+tree whose buckets and nodes are pages, so every operation becomes page accesses on the pool.</li>
+<li>A study of 48 runs at 32 and 128 frames.</li>
 <li>A policy and index recommendation for each client, with its cost. Our strongest finding is that the best policy on plain traces is
 the worst on index workloads: LRU-2 reaches {v['zipf_reads_128_lru2']} on Zipf reads but only {v['idx_point_btree_128_lru2']} on B+tree
 lookups at 128 frames, where ARC reaches {v['idx_point_btree_128_arc']}.</li>
 </ul>
-<p>The rest of the paper is organised as follows. Section II reviews related work, Section III describes the design, Section IV the
-experimental setup, Section V the results, Section VI the recommendations, and Section VII the limitations.</p>
 
 <h2>II. Background and Related Work</h2>
 <h3>A. Buffer Management</h3>
 <p>A buffer pool holds a fixed number of page frames; a request for a page already in the pool is a hit, otherwise the page is loaded
-and, if the pool is full, a victim is evicted and written back if dirty {ref['effelsberg']}. A real buffer manager also pins a page while
-a transaction uses it, and a pinned page cannot be evicted. Our simulator handles one access at a time and no page stays in use
-between accesses, so pinning would never change a decision and is left out.</p>
+and, if the pool is full, a victim is evicted and written back if dirty {ref['effelsberg']}. Pinning, which stops a page in use from being
+evicted, is left out: the simulator handles one access at a time, so no page is in use between accesses.</p>
 <h3>B. Replacement Policies</h3>
 <p>LRU evicts the page unused for the longest time. Clock approximates LRU with one reference bit per frame and a rotating hand
 {ref['corbato']}. LRU-K ranks pages by the time of their <i>K</i>-th most recent access, which resists one-time accesses such as scans
 {ref['lruk']}. 2Q {ref['twoq']} and ARC {ref['arc']} keep separate lists for pages seen once and pages seen more than once; ARC adapts the
-size of the two lists to the workload with the help of ghost lists. Chou and DeWitt {ref['choudewitt']} showed that the access pattern
-of each query (looping, sequential or random) should decide how many frames it gets, which is the root of scan resistance. LIRS
-{ref['lirs']} ranks pages by inter-reference recency rather than recency alone, and CAR {ref['car']} brings ARC's adaptation to a
-Clock-style implementation with constant-time hits.</p>
+size of the two lists with the help of ghost lists. On scan resistance, Chou and DeWitt {ref['choudewitt']} allocate frames by the
+access pattern of each query, LIRS {ref['lirs']} ranks pages by inter-reference recency, and CAR {ref['car']} gives ARC's adaptation a
+Clock-style implementation.</p>
 <h3>C. Indexing</h3>
 <p>Extendible hashing grows a directory of bucket pointers by doubling and splits only the bucket that overflows {ref['fagin']}. The
 B+tree keeps all keys in linked leaves and uses internal nodes only as a guide, which supports range queries {ref['bayer']}, {ref['comer']}.
-A hash lookup reads a fixed number of pages however many keys are stored, while a B+tree lookup reads one page per level, so its cost
-grows with the logarithm of the number of keys, to the base of the fan-out.</p>
+A hash lookup reads a fixed number of pages however many keys are stored, while a B+tree lookup reads one page per level, logarithmic in the number of keys.</p>
 <h3>D. Trace-Driven Evaluation and Workloads</h3>
-<p>Replacement policies are usually compared on recorded access traces. Skewed access is commonly modelled with a Zipf distribution
-{ref['zipf']}, and the working-set idea explains why a small hot set can dominate the hit ratio {ref['denning']}. In our workloads
+<p>Skewed access is commonly modelled with a Zipf distribution {ref['zipf']}, and the working-set idea explains why a small hot set
+can dominate the hit ratio {ref['denning']}. In our workloads
 <code>zipf_reads</code>, the read/write part of <code>mixed</code> and the lookups of <code>idx_point</code> and <code>idx_range</code> follow
 a Zipf distribution, while <code>scan_pollution</code> combines a 30-page working set with sequential scans.</p>
 
@@ -585,17 +578,14 @@ a Zipf distribution, while <code>scan_pollution</code> combines a 30-page workin
 <div class="fcap">Figure 1. Architecture of the simulator. A trace file feeds the buffer pool directly (<code>sim</code>); an operations file
 goes through an index first (<code>index_sim</code>), which turns each operation into page accesses on the same pool.</div></div>
 <h3>A. Simulation Model and Assumptions</h3>
-<p>Pages are identified by integer IDs and have no contents. The simulator tracks only which pages are resident and which are dirty.
+<p>Pages are integer IDs without contents; only residency and dirtiness are tracked.
 A <code>W</code> access marks the page dirty, on a hit or on the load after a miss. Evicting a dirty page counts one write-back and
-clears the flag. Pages left in the pool at the end are not flushed. Time, disk latency and concurrency are not modelled. We also
-assume that the pool starts empty, that a run with no accesses reports a hit ratio of 0, and that an index writes the bucket or leaf
-even when an insert finds a key that is already present.</p>
+clears the flag. Pages left in the pool at the end are not flushed. Time, disk latency and concurrency are not modelled. We also assume an empty pool at the start, a hit ratio of 0 for a run without
+accesses, and that inserting an existing key still writes its bucket or leaf.</p>
 <h3>B. Buffer Pool Manager</h3>
 <p>Algorithm 1 shows the access procedure that every policy shares; a policy only decides
-the victim. Listing 1 shows the interface that lets the main loop swap policies without change. Besides the four calls of the
-template interface it has a <i>BeforeLoad</i> hook, called on every miss before any eviction, because ARC must know the incoming page
-(is it a ghost?) before it chooses a victim. The hook does nothing in the other three policies, so the loop has no policy-specific
-branches.</p>
+the victim. Listing 1 shows the interface that lets the loop swap policies without change. It adds a <i>BeforeLoad</i> hook, called
+on every miss before any eviction, because ARC must know whether the incoming page is a ghost before it chooses a victim; the other policies ignore it.</p>
 <div class="algo"><div class="ah"><b>Algorithm 1</b> Buffer pool access of page <i>p</i> with operation <i>o</i></div>
 <ol>
 <li><b>if</b> <i>p</i> is resident <b>then</b></li>
@@ -619,8 +609,6 @@ branches.</p>
   virtual void Remove(PageId p) = 0;
   virtual std::size_t Size() const = 0;
   virtual void BeforeLoad(PageId p) {{}}  // ARC
-  virtual std::string Name() const = 0;
-  virtual ~ReplacementPolicy() = default;
 }};</pre></div>
 <h3>C. Replacement Policies</h3>
 <p>Table I summarises the four policies. <b>LRU</b> evicts the least recently used page. <b>Clock</b> keeps a reference bit per frame;
@@ -631,8 +619,7 @@ second most recent access is oldest. <b>ARC</b> keeps resident lists <i>T</i><su
 <div class="eq"><math display="block"><mrow><msub><mi>B</mi><mn>1</mn></msub><mtext>&#8202;hit:&#8194;</mtext><mi>p</mi><mo>&larr;</mo><mi>min</mi><mo>(</mo><mi>c</mi><mo>,</mo><mi>p</mi><mo>+</mo><mi>max</mi><mo>(</mo><mo lspace="0" rspace="0">|</mo><msub><mi>B</mi><mn>2</mn></msub><mo lspace="0" rspace="0">|</mo><mo lspace="0.1em" rspace="0.1em">/</mo><mo lspace="0" rspace="0">|</mo><msub><mi>B</mi><mn>1</mn></msub><mo lspace="0" rspace="0">|</mo><mo>,</mo><mn>1</mn><mo>)</mo><mo>)</mo><mo>,</mo></mrow></math><span class="en">(1)</span></div>
 <div class="eq"><math display="block"><mrow><msub><mi>B</mi><mn>2</mn></msub><mtext>&#8202;hit:&#8194;</mtext><mi>p</mi><mo>&larr;</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>p</mi><mo>&minus;</mo><mi>max</mi><mo>(</mo><mo lspace="0" rspace="0">|</mo><msub><mi>B</mi><mn>1</mn></msub><mo lspace="0" rspace="0">|</mo><mo lspace="0.1em" rspace="0.1em">/</mo><mo lspace="0" rspace="0">|</mo><msub><mi>B</mi><mn>2</mn></msub><mo lspace="0" rspace="0">|</mo><mo>,</mo><mn>1</mn><mo>)</mo><mo>)</mo><mo>,</mo></mrow></math><span class="en">(2)</span></div>
 <p class="ni">where <i>c</i> is the number of frames; <i>p</i> is a real number, not rounded.</p>
-<p>The tie-breaks we implemented are as follows. LRU has no ties, because every access moves its page to the most-recent end.
-Clock fills empty frames in slot order 0, 1, &hellip;, <i>N</i>&minus;1 with the hand at slot 0; a loaded page gets bit 1, a hit
+<p>Tie-breaks: LRU has none. Clock fills empty frames in slot order 0, 1, &hellip;, <i>N</i>&minus;1 with the hand at slot 0; a loaded page gets bit 1, a hit
 sets the bit without moving the hand, and a new page takes the victim's slot and leaves the hand one slot past it. LRU-2 times are
 the positions of the accesses in the stream, so they are unique and no ties remain; the history of a page is dropped when it is
 evicted. In ARC a ghost hit is a miss, trimming a ghost from <i>B</i><sub>1</sub> or <i>B</i><sub>2</sub> is not an eviction, and
@@ -652,12 +639,9 @@ and counted as an eviction. REPLACE evicts from <i>T</i><sub>1</sub> when |<i>T<
 of the key (the global depth) select the directory entry. When a bucket overflows and its local depth equals <i>g</i>, the directory
 doubles and <i>g</i> grows by one; the bucket then splits and its keys are redistributed by the next bit. The directory never shrinks
 and buckets never merge. A lookup reads the directory page and one bucket page. The index starts with <i>g</i>&nbsp;=&nbsp;1, the
-directory on page 0 and buckets on pages 1 and 2. In <code>idx_tiny_hash</code>, keys 4, 8, 12 and 16 fill bucket 1; inserting 20
-splits it twice. The first split doubles the directory to <i>g</i>&nbsp;=&nbsp;2 and creates page 3, but all five keys have bit 1 equal
-to 0, so nothing moves and the retry overflows again. The second split doubles to <i>g</i>&nbsp;=&nbsp;3 and moves 4, 12 and 20 (bit 2
-set) to the new page 4. The insert of 20 alone produces the accesses 0R 1W 3W 0W 0R 1W 4W 0W 0R 4W: each split writes the old bucket,
-the new bucket and the directory, then the insert restarts from the directory. The final structure line is <code>{TINY_HASH}</code>
-for every policy and frame count.</p>
+directory on page 0 and buckets on pages 1 and 2. In <code>idx_tiny_hash</code>, inserting 20 into the full bucket 1 (4, 8, 12, 16)
+splits it twice, because all five keys share bit 1; each split writes the old bucket, the new bucket and the directory before the insert
+restarts (0R 1W 3W 0W 0R 1W 4W 0W 0R 4W).</p>
 <h3>E. B+tree Index</h3>
 <p>Each node is one page and holds at most 4 keys. A leaf with five keys splits into three and two, and the first key of the right
 leaf is copied up; an internal node with five keys keeps two, pushes the middle key up and gives the last two to a new node. If the
@@ -674,15 +658,13 @@ height:</p>
 
 <h2>IV. Experimental Setup</h2>
 <h3>A. Workloads</h3>
-<p>Table II lists the inputs. All traces were supplied by the instructor and were generated with fixed random seeds, so every group
-runs the same data. Each workload separates the policies in a different way. <code>zipf_reads</code> imitates point queries on
-a table with a few popular rows: it rewards a policy that keeps frequently used pages, and favours frequency (LRU-2) over pure recency.
-<code>scan_pollution</code> imitates an OLTP hot set disturbed by a report query: five rounds of 200 reads on 30 hot pages, each followed
-by a 300-page sequential scan larger than either pool, so it separates scan-resistant policies (LRU-2, ARC) from recency-only
-ones (LRU, Clock). <code>mixed</code> combines skewed reads, {n(mixed_w)} writes and 60-page scans from random starts, so it also
-measures dirty write-backs. <code>idx_point</code> (2,000 inserts, then 4,000 skewed lookups, 10% of them random keys that may be absent) and
-<code>idx_range</code> (the same inserts, then 20 rounds of 100 lookups and one range scan of about 200 keys) are run through the
-indexes, where the hot pages are the hash directory and the upper levels of the tree.</p>
+<p>Table II lists the inputs, all supplied by the instructor and generated with fixed seeds. <code>zipf_reads</code> imitates point
+queries on a few popular rows and rewards frequency over pure recency. <code>scan_pollution</code> imitates an OLTP hot set disturbed by
+a report query: five rounds of 200 reads on 30 hot pages, each followed by a 300-page scan larger than either pool, so it separates
+scan-resistant policies from recency-only ones. <code>mixed</code> adds {n(mixed_w)} writes and 60-page scans, so it also measures
+write-backs. <code>idx_point</code> (4,000 skewed lookups, 10% of them random keys that may be absent) and <code>idx_range</code> (lookups
+and 20 range scans of about 200 keys) start with 2,000 inserts and run through the indexes, whose hot pages are the hash directory and
+the upper tree levels.</p>
 <div class="tbl"><div class="tcap"><span class="tn">Table II</span><span class="tt">Workloads used in the experiments</span></div>
 <table class="full"><thead><tr><th class="l">File</th><th>Accesses/ops</th><th>Pages</th><th class="l">Models</th></tr></thead>
 <tbody>{WORKLOAD_ROWS}</tbody></table></div>
@@ -690,28 +672,22 @@ indexes, where the hot pages are the hash directory and the upper levels of the 
 <p>For a run with <i>H</i> hits, <i>M</i> misses, <i>E</i> evictions and <i>W</i> write-backs we report the hit ratio and the
 write-back rate,</p>
 <div class="eq"><math display="block"><mrow><mtext>hit ratio</mtext><mo>=</mo><mfrac><mi>H</mi><mrow><mi>H</mi><mo>+</mo><mi>M</mi></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><mtext>write-back rate</mtext><mo>=</mo><mfrac><mi>W</mi><mrow><mi>H</mi><mo>+</mo><mi>M</mi></mrow></mfrac><mo>.</mo></mrow></math><span class="en">(4)</span></div>
-<p class="ni">For indexes we also report the structure (global depth and buckets; height and nodes) and, per lookup, the page accesses
-and the buffer misses caused by <code>G</code> operations. The 48 runs are: four policies &times; two buffer sizes (32 and 128 frames)
-&times; six workload-index combinations (<code>zipf_reads</code>, <code>scan_pollution</code>, <code>mixed</code>, <code>idx_point</code> with
-hash, <code>idx_point</code> with B+tree, <code>idx_range</code> with B+tree). The 32-frame pool stands for the edge device: it barely holds
+<p class="ni">For indexes we also report the structure and, per <code>G</code> lookup, page accesses and buffer misses. The 48 runs are four policies &times; two buffer sizes &times; six workload-index
+combinations (the rows of Tables IV and VI). The 32-frame pool stands for the edge device: it barely holds
 the 30-page hot set of <code>scan_pollution</code> and is far smaller than any index. The 128-frame pool stands for the server clients:
-it holds every hot set and the upper levels of the tree, yet it is smaller than the 300-page scan and than the {S['hpages']} and
-{S['nodes']} pages of the two indexes, so no run fits in memory.</p>
+it holds every hot set and the upper levels of the tree, yet neither the scan nor an index ({S['hpages']} and {S['nodes']} pages) fits.</p>
 <h3>C. Implementation, Validation and Reproducibility</h3>
-<p>The code is C++17 using only the STL and GoogleTest, built with one CMake command, and runs clean under AddressSanitizer.
-Before any experiment, our output matched the expected values for the tiny files exactly (Table III). We used GCC {GCC} on Ubuntu
-under WSL2 (Linux {KERNEL}, x86-64, {CPU}), CMake {CMAKE}, a Release build (<code>-O3</code>) with <code class="nw">-Wall</code> <code class="nw">-Wextra</code> <code class="nw">-Wpedantic</code> <code class="nw">-Wshadow</code> <code class="nw">-Wconversion</code> and no warnings. CTest runs 107 tests (59 GoogleTest cases and 48 command-line checks), which
-also pass in a Debug build with AddressSanitizer and UndefinedBehaviorSanitizer; all 48 experiments give identical numbers under the
-sanitizers. A second, independent Python model of the four policies agrees with <code>sim</code> on every trace. The code used is commit
-<code>{CODE_COMMIT}</code> of <code>{REPO_URL.replace("https://", "")}</code>. All runs are scripted and checked (strict CSV, hits + misses =
-accesses, evictions = misses &minus; frames, an identical index shape for every policy, a byte-identical rerun); Appendix B lists the
-commands.</p>
+<p>The code is C++17 using only the STL and GoogleTest and builds with one CMake command.
+We used GCC {GCC} on Ubuntu
+under WSL2 (Linux {KERNEL}, x86-64, {CPU}), CMake {CMAKE}, and a warning-free Release build (<code class="nw">-O3</code>, <code class="nw">-Wall</code> <code class="nw">-Wextra</code> <code class="nw">-Wpedantic</code>). CTest runs 107 tests (59 GoogleTest cases, 48 command-line checks), which
+also pass under AddressSanitizer and UndefinedBehaviorSanitizer, with identical results for all 48 experiments. An independent Python model of the four policies agrees with <code>sim</code> on every trace. All runs are scripted and checked
+(hits + misses = accesses, evictions = misses &minus; frames, one index shape for every policy, a byte-identical rerun); Appendix B
+gives the commit, repository and commands.</p>
 
 <h2>V. Results</h2>
 <h3>A. Validation on the Tiny Traces</h3>
 <p>Table III compares our counts for <code>tiny.trace</code> at 3 frames with the expected values: all four policies match exactly.
-The page-access dumps of <code>idx_tiny_hash</code> (30 accesses) and <code>idx_tiny_btree</code> (56 accesses) also match the expected files
-line by line, and the structure lines are <code>{TINY_HASH}</code> and <code>{TINY_BTREE}</code> for every policy and frame count.</p>
+Both tiny index dumps (30 and 56 accesses) match the expected files line by line, and the structure lines are <code>{TINY_HASH}</code> and <code>{TINY_BTREE}</code> for every policy and frame count.</p>
 <div class="tbl"><div class="tcap"><span class="tn">Table III</span><span class="tt">Validation on <code>tiny.trace</code>, 3 frames (H/M/E/WB)</span></div>
 <table><thead><tr><th class="l">Policy</th><th>Expected</th><th>Ours</th><th>Match</th></tr></thead>
 <tbody>{validation_rows}</tbody></table></div>
@@ -734,24 +710,19 @@ doubled {S['doublings']} times to global depth {S['gd']} ({n(S['dir_entries'])} 
 bucket slots used), while the tree grew to height {S['height']} because each node holds at most four keys. The measured page accesses per
 lookup are exactly those of Eq. (3): {S['h_tpl']} for the hash and {S['b_tpl']} for the B+tree.</p>
 <div class="tbl"><div class="tcap"><span class="tn">Table V</span><span class="tt">Index structure after <code>idx_point</code></span></div>
-<table><thead><tr><th class="l">Index</th><th class="l">Measure</th><th>Value</th></tr></thead>
+<table class="full"><thead><tr><th class="l">Measure</th><th>Hash</th><th>B+tree</th></tr></thead>
 <tbody>
-<tr class="grp"><td class="l" rowspan="5">Hash</td><td class="l">global depth</td><td>{S['gd']}</td></tr>
-<tr><td class="l">buckets (pages incl. directory)</td><td>{S['buckets']} ({S['hpages']})</td></tr>
-<tr><td class="l">splits / doublings</td><td>{S['hsplits']} / {S['doublings']}</td></tr>
-<tr><td class="l">page accesses per lookup</td><td>{S['h_tpl']}</td></tr>
-<tr><td class="l">buffer misses per lookup, ARC 128</td><td>{v['idx_point_hash_128_arc_mpl']}</td></tr>
-<tr class="grp"><td class="l" rowspan="5">B+tree</td><td class="l">height</td><td>{S['height']}</td></tr>
-<tr><td class="l">nodes (leaves + internal)</td><td>{S['nodes']} ({S['leaves']} + {S['internals']})</td></tr>
-<tr><td class="l">leaf / internal splits</td><td>{S['lsplits']} / {S['isplits']}</td></tr>
-<tr><td class="l">page accesses per lookup</td><td>{S['b_tpl']}</td></tr>
-<tr><td class="l">buffer misses per lookup, ARC 128</td><td>{v['idx_point_btree_128_arc_mpl']}</td></tr>
+<tr><td class="l">global depth / height</td><td>{S['gd']}</td><td>{S['height']}</td></tr>
+<tr><td class="l">pages: buckets + dir.; leaves + internal</td><td>{S['buckets']} + 1</td><td>{S['leaves']} + {S['internals']}</td></tr>
+<tr><td class="l">splits: bucket / doublings; leaf / internal</td><td>{S['hsplits']} / {S['doublings']}</td><td>{S['lsplits']} / {S['isplits']}</td></tr>
+<tr><td class="l">page accesses per lookup</td><td>{S['h_tpl']}</td><td>{S['b_tpl']}</td></tr>
+<tr><td class="l">buffer misses per lookup, ARC 128</td><td>{v['idx_point_hash_128_arc_mpl']}</td><td>{v['idx_point_btree_128_arc_mpl']}</td></tr>
 </tbody></table></div>
 <h3>D. Indexes Through the Buffer Pool</h3>
 <p>Table VI reports hit ratios for the index workloads, and Figs. 3 and 4 compare the indexes. ARC is the best policy in all six cells and
 LRU-2 the worst in all six. The B+tree's root and upper levels do stay in the pool: with ARC at 128 frames a lookup touches
 {S['b_tpl']} pages of which {B_HITS_PER_LOOKUP} are hits on average, which is why the tree's hit ratio ({v['idx_point_btree_128_arc']}) is even
-higher than the hash's ({v['idx_point_hash_128_arc']}) in Fig. 3. ARC protects them best, while LRU-2 needs
+higher than the hash's ({v['idx_point_hash_128_arc']}) in Fig. 3. LRU-2 needs
 {v['idx_point_btree_128_lru2_mpl']} misses per lookup against {v['idx_point_btree_128_arc_mpl']} for ARC. Range scans lower the hit ratio:
 on <code>idx_range</code> the {OS_['idx_range.ops'][1]['S']} scans read {n(S['scan_touches'])} pages ({S['per_scan']} per scan, about {S['leaf_per_scan']} of them leaves), and ARC falls from {v['idx_point_btree_128_arc']} to {v['idx_range_btree_128_arc']}. More memory helps every policy here (Fig. 4),
 ARC from {v['idx_range_btree_32_arc']} to {v['idx_range_btree_128_arc']}, LRU-2 least ({v['idx_range_btree_32_lru2']} to
@@ -772,8 +743,7 @@ its upper levels are always resident, but it makes three times as many page acce
 <p><b>LRU and Clock.</b> Recency is their only signal, so a page read once looks as valuable as a hot page. In
 <code>scan_pollution</code> each 300-page scan evicts all {HOT_PAGES} hot pages, at 32 and at 128 frames: after every scan none of them is
 resident, and each of the five rounds starts with {HOT_PAGES} misses, {LRU_HOT_MISS} misses on hot reads in total against {LRU2_HOT_MISS}
-(the cold start) for LRU-2 and ARC. Clock is no better here because every scan page is loaded with its bit set, so the hand clears
-the hot pages' bits too. Elsewhere Clock trails LRU by up to {100 * CLOCK_GAP:.1f} points because one bit cannot tell a page used once since the last
+(the cold start) for LRU-2 and ARC. Clock is no better: every scan page is loaded with its bit set, so the hand clears the hot pages' bits too. Elsewhere Clock trails LRU by up to {100 * CLOCK_GAP:.1f} points because one bit cannot tell a page used once since the last
 sweep from one used fifty times; it also has the most write-backs on <code>mixed</code> ({v['mixed_32_clock_wb']} and
 {v['mixed_128_clock_wb']}). Its advantage is cost: a hit only sets a bit. LRU does well on the indexes, second only to ARC, because the
 directory and the upper tree levels are touched by every operation and so are never the least recent.</p>
@@ -784,69 +754,59 @@ dirty hot pages have two recent accesses. The same rule hurts on the indexes. Re
 victim unless it is touched again before the next miss. Leaves and buckets are reused at medium distance and rarely earn their second
 access in time. This disagrees with O'Neil <i>et al.</i> {ref['lruk']}, who found LRU-2 strong on index pages; their LRU-K keeps the
 history of evicted pages for a retained-information period, while the rules of this project drop it on eviction, so a reloaded page
-starts again with one access. LRU-2 costs two timestamps per page and an <i>O</i>(log <i>N</i>) update of an ordered set on every access.</p>
+starts again with one access. Its cost is two timestamps per page and an <i>O</i>(log <i>N</i>) update per access.</p>
 <p><b>ARC.</b> In <code>scan_pollution</code> <i>p</i> never moves from 0 at either size: the scan cycle is longer than the ghost lists,
-so no scan page returns as a ghost. The hot pages sit in <i>T</i><sub>2</sub> after their second access, and with <i>p</i>&nbsp;=&nbsp;0
-REPLACE always evicts from <i>T</i><sub>1</sub>, which holds the scan pages. Scan resistance here comes from the two lists, not from
-adaptation. The ghost lists pay off on the other workloads. On B+tree lookups at 128 frames ARC sees {n(ga['b1_ghost_hits'])}
+so no scan page returns as a ghost. The hot pages sit in <i>T</i><sub>2</sub>, and with <i>p</i>&nbsp;=&nbsp;0 REPLACE always evicts the scan pages
+from <i>T</i><sub>1</sub>: scan resistance comes from the two lists, not from adaptation. The ghost lists pay off on the other workloads. On B+tree lookups at 128 frames ARC sees {n(ga['b1_ghost_hits'])}
 <i>B</i><sub>1</sub> and {n(ga['b2_ghost_hits'])} <i>B</i><sub>2</sub> ghost hits (hash: {n(gh['b1_ghost_hits'])} and
-{n(gh['b2_ghost_hits'])}), each of which is a page evicted too early. The <i>B</i><sub>1</sub> hits raise <i>p</i> (mean {ga['mean_p']} on the
+{n(gh['b2_ghost_hits'])}). The <i>B</i><sub>1</sub> hits raise <i>p</i> (mean {ga['mean_p']} on the
 B+tree, {gh['mean_p']} on the hash), which gives newly loaded leaves and buckets room in <i>T</i><sub>1</sub> to survive until their
-next use, exactly what LRU-2 cannot do. On <code>mixed</code> <i>p</i> grows to {gm['final_p']} by the end. ARC needs up to 2<i>N</i> page
+next use, exactly what LRU-2 cannot do. ARC needs up to 2<i>N</i> page
 IDs (half of them ghosts) and <i>O</i>(1) list work per access.</p>
 <h3>B. Hash Against B+tree</h3>
 <p>The hash creates fewer pages ({S['hpages']} against {S['nodes']}), touches {S['h_tpl']} pages per lookup against {S['b_tpl']}, and
 {S['h_ins']} per insert against {S['b_ins']}. With ARC at 128 frames this is {v['idx_point_hash_128_arc_mpl']} buffer misses per lookup
 against {v['idx_point_btree_128_arc_mpl']}, three times fewer, even though the B+tree has the higher hit ratio: the hit ratio describes
-the cache, the number of accesses describes the index. Only the B+tree can answer <code>idx_range</code>. The hash places key <i>k</i> by
-its low bits, so neighbouring keys land in unrelated buckets and a range query would have to probe every key or read every bucket;
-our hash rejects <code>S</code>. The B+tree descends once and follows the leaf links: the {OS_['idx_range.ops'][1]['S']} scans returned
-{n(S['range_keys'])} keys ({S['keys_per_scan']} per scan) for {n(S['scan_touches'])} page reads. The price is a deeper structure and more
-page accesses for every point lookup and insert.</p>
+the cache, the number of accesses describes the index. Only the B+tree can answer <code>idx_range</code>: the hash places key <i>k</i> by
+its low bits, so neighbouring keys land in unrelated buckets (our hash rejects <code>S</code>), while the B+tree descends once and follows the leaf links ({S['keys_per_scan']} keys per scan).</p>
 <h3>C. Recommendation for Each Client</h3>
-<p>Table VII gives our choice for each client.</p>
+<p class="ni">Table VII lists our choices.</p>
 <div class="tbl"><div class="tcap"><span class="tn">Table VII</span><span class="tt">Recommended policy and index per client</span></div>
 <table class="full"><thead><tr><th class="l">Client</th><th>Frames</th><th class="l">Policy</th><th class="l">Index</th><th>Hit ratio</th><th>Misses/lookup</th></tr></thead>
 <tbody>
 <tr><td class="l">Edge device</td><td>32</td><td class="l">ARC</td><td class="l">Hash</td><td>{v['idx_point_hash_32_arc']}</td><td>{v['idx_point_hash_32_arc_mpl']}</td></tr>
 <tr><td class="l">Fast-lookup app</td><td>128</td><td class="l">ARC</td><td class="l">Hash</td><td>{v['idx_point_hash_128_arc']}</td><td>{v['idx_point_hash_128_arc_mpl']}</td></tr>
 <tr><td class="l">Analytics user</td><td>128</td><td class="l">ARC</td><td class="l">B+tree</td><td>{v['idx_range_btree_128_arc']}</td><td>{v['idx_range_btree_128_arc_mpl']}</td></tr>
-</tbody></table><div class="fcap">Key evidence: the chosen combination on <code>idx_point</code> (analytics: <code>idx_range</code>); per-client reasons follow.</div></div>
-<p><b>Edge device.</b> With 32 frames every frame spent on a page that is never reused costs hits. LRU-2 is
+</tbody></table><div class="fcap">Measured on <code>idx_point</code> (analytics: <code>idx_range</code>).</div></div>
+<p><b>Edge device.</b> LRU-2 is
 {pts(hr('zipf_reads','',32,'lru2'), hr('zipf_reads','',32,'arc'))} points better on <code>zipf_reads</code> but
 {pts(hr('idx_point','hash',32,'arc'), hr('idx_point','hash',32,'lru2'))} points worse on hash lookups; ARC has the best mean of the two
-({EDGE['arc']:.4f} against {EDGE['lru2']:.4f}). The hash keeps the hot directory page resident and needs {v['idx_point_hash_32_arc_mpl']}
+({EDGE['arc']:.4f} against {EDGE['lru2']:.4f}). The hash needs {v['idx_point_hash_32_arc_mpl']}
 misses per lookup against {v['idx_point_btree_32_arc_mpl']} for the B+tree. ARC's lists and map hold at most 64 page IDs here, a few kilobytes, with <i>O</i>(1) work per access; Clock (one bit per frame) is the cheaper fallback at {v['idx_point_hash_32_clock']}.</p>
 <p><b>Fast-lookup application.</b> Averaged over <code>zipf_reads</code>, <code>mixed</code> and both <code>idx_point</code> runs at 128 frames,
-ARC scores {FAST['arc']:.4f}, LRU {FAST['lru']:.4f}, Clock {FAST['clock']:.4f} and LRU-2 {FAST['lru2']:.4f}. The hash gives the cheapest lookup
-({v['idx_point_hash_128_arc_mpl']} misses, {v['idx_point_hash_128_arc']} hit ratio). ARC needs up to 256 page IDs of metadata and
+ARC scores {FAST['arc']:.4f}, LRU {FAST['lru']:.4f}, Clock {FAST['clock']:.4f} and LRU-2 {FAST['lru2']:.4f}. ARC needs up to 256 page IDs of metadata and
 <i>O</i>(1) work per access; the price over LRU-2 is write-back traffic on <code>mixed</code> ({v['mixed_128_arc_wb']} against
 {v['mixed_128_lru2_wb']}).</p>
 <p><b>Analytics user.</b> Range scans need the B+tree. LRU and Clock lose the hot set on every scan; LRU-2 and ARC keep it
 ({v['scan_pollution_128_arc']} against {v['scan_pollution_128_lru']}), and ARC also has the best <code>idx_range</code> hit ratio
-({v['idx_range_btree_128_arc']}, LRU-2 {v['idx_range_btree_128_lru2']}). The cost is the same as above, plus {S['b_tpl']} page accesses per point
-lookup in the tree.</p>
+({v['idx_range_btree_128_arc']}, LRU-2 {v['idx_range_btree_128_lru2']}). Its cost is ARC's metadata plus {S['b_tpl']} page accesses per tree lookup.</p>
 
 <h2>VII. Threats to Validity and Limitations</h2>
-<p>The simulator ignores disk and CPU time, so a higher hit ratio is not a direct measure of speed. The traces are synthetic and short,
-and the results may change with other skew or longer runs. The index uses 4 keys per page, far below real page sizes, and delete is
-lazy. The system is single-threaded and does not model pinning. Two limitations are specific to our implementation. First, the hash
+<p>The simulator ignores disk and CPU time, so a higher hit ratio is not a direct measure of speed. The traces are synthetic and
+short, nodes hold 4 keys, delete is lazy, and there is no concurrency or pinning. Specific to our implementation: first, the hash
 directory is always one page, although at global depth {S['gd']} it has {n(S['dir_entries'])} entries and would span several pages in a real
 system; a multi-page directory would add accesses to every hash lookup and narrow the gap to the B+tree that drives two of our
-recommendations. Second, LRU-2 forgets the history of an evicted page, as the project rules require; with retained history its index
-results could improve and change the ranking of LRU-2 against ARC on the index workloads.</p>
+recommendations. Second, LRU-2 forgets the history of an evicted page, as the project rules require; retained history could improve its index
+results and change its ranking against ARC.</p>
 
 <h2>VIII. Conclusion and Future Work</h2>
-<p>We built a trace-driven simulator with four replacement policies and two page-based indexes that share one buffer pool, and
-validated it exactly on the instructor's tiny files. LRU-2 wins the plain traces, but ARC is the best policy wherever an index sits
-between the queries and the pool, and a hash lookup costs {v['idx_point_hash_128_arc_mpl']} buffer misses against
-{v['idx_point_btree_128_arc_mpl']} for the B+tree. We therefore recommend ARC for all three clients, with extendible hashing for point
+<p>Our simulator, validated exactly on the instructor's tiny files, shows that LRU-2 wins the plain traces but ARC is the best
+policy wherever an index sits between the queries and the pool. We therefore recommend ARC for all three clients, with extendible hashing for point
 lookups and a B+tree when range scans are needed. Next we would model disk timing, larger fan-out and a concurrent buffer pool with pinning.</p>
 
 <h2>Author Contributions</h2>
-<p class="contrib">All four authors, {", ".join("%s (%s)" % a for a in AUTHORS[:-1])} and {"%s (%s)" % AUTHORS[-1]}, contributed equally to
-every part: the simulator core and replacement policies (Parts 1 and 2), the extendible hash (Part 3), the B+tree (Part 4), and the
-experiments and report (Part 5).</p>
+<p class="contrib">All four authors contributed equally to every part: simulator core and policies (Parts 1&ndash;2), extendible hash
+(Part 3), B+tree (Part 4), and experiments and report (Part 5).</p>
 <h2>Acknowledgment</h2>
 <p>The authors thank Ahsan Shah for the project design and the supplied traces.</p>
 
